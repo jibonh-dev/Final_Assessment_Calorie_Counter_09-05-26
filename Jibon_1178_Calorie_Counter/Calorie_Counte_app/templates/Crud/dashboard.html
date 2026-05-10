@@ -1,0 +1,111 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+<div style="max-width:700px; margin:auto; padding:20px; font-family:Arial,sans-serif; color:#222;">
+
+  <!-- Header -->
+  <h2 style="margin-bottom:4px;">Dashboard</h2>
+  <p style="color:#777; margin-bottom:24px;">
+    Welcome, <strong>{{ profile.user.username }}</strong>
+  </p>
+
+  <!-- Summary -->
+  <div style="border:1px solid #eee; border-radius:8px; padding:16px; margin-bottom:20px;">
+    
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+      <span style="color:#666;">Calories Consumed</span>
+      <strong>{{ total_calories }} kcal</strong>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+      <span style="color:#666;">Daily Goal</span>
+      <strong>{{ profile.bmr|floatformat:0|default:"—" }} kcal</strong>
+    </div>
+
+    <div style="display:flex; justify-content:space-between;">
+      <span style="color:#666;">Remaining</span>
+      <strong>{{ remaining_calories|floatformat:0 }} kcal</strong>
+    </div>
+
+    {% if profile.bmr %}
+    <div style="margin-top:18px;">
+      <div style="background:#eee; height:8px; border-radius:20px; overflow:hidden;">
+        <div style="
+          height:100%;
+          width:{% widthratio total_calories profile.bmr 100 %}%;
+          background:#333;">
+        </div>
+      </div>
+
+      <p style="font-size:12px; color:#777; margin-top:6px;">
+        {{ total_calories }} / {{ profile.bmr|floatformat:0 }} kcal
+      </p>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Buttons -->
+  <div style="display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap;">
+    
+    <a href="{% url 'add_calorie' %}"
+       style="padding:10px 16px; background:#222; color:white; text-decoration:none; border-radius:6px;">
+       + Add
+    </a>
+
+    <a href="{% url 'daily_calories' %}"
+       style="padding:10px 16px; border:1px solid #ccc; color:#222; text-decoration:none; border-radius:6px;">
+       Entries
+    </a>
+
+    <a href="{% url 'profile_update' %}"
+       style="padding:10px 16px; border:1px solid #ccc; color:#222; text-decoration:none; border-radius:6px;">
+       Profile
+    </a>
+  </div>
+
+  <!-- Entries -->
+  <h3 style="margin-bottom:12px;">Today's Entries</h3>
+
+  <div style="border:1px solid #eee; border-radius:8px; overflow:hidden;">
+    <table style="width:100%; border-collapse:collapse;">
+      <thead style="background:#f8f8f8;">
+        <tr>
+          <th style="padding:12px; text-align:left;">#</th>
+          <th style="padding:12px; text-align:left;">Food</th>
+          <th style="padding:12px; text-align:left;">Calories</th>
+          <th style="padding:12px; text-align:left;">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for item in entries %}
+        <tr style="border-top:1px solid #f1f1f1;">
+          <td style="padding:12px;">{{ forloop.counter }}</td>
+          <td style="padding:12px;">{{ item.item_name }}</td>
+          <td style="padding:12px;">{{ item.calorie }} kcal</td>
+          <td style="padding:12px;">
+            <a href="{% url 'update_calorie' item.id %}"
+               style="margin-right:10px; color:#222; text-decoration:none;">
+               Edit
+            </a>
+
+            <a href="{% url 'delete_calorie' item.id %}"
+               style="color:#888; text-decoration:none;">
+               Delete
+            </a>
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+          <td colspan="4" style="padding:20px; text-align:center; color:#999;">
+            No entries today.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock body %}

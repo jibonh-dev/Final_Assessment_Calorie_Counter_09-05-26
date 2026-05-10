@@ -1,0 +1,16 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+<h2>My Profile</h2>
+
+<table>
+  <tr><td style="color:#666; width:140px;">Name</td><td>{{ profile.name|default:request.user.username }}</td></tr>
+  <tr><td style="color:#666;">Age</td><td>{{ profile.age }} years</td></tr>
+  <tr><td style="color:#666;">Weight</td><td>{{ profile.weight }} kg</td></tr>
+  <tr><td style="color:#666;">Height</td><td>{{ profile.height }} cm</td></tr>
+  <tr><td style="color:#666;">Gender</td><td>{{ profile.gender }}</td></tr>
+  <tr><td style="color:#666;">BMR</td><td><strong>{{ profile.bmr|floatformat:0|default:"—" }} kcal/day</strong></td></tr>
+</table>
+
+<br><a href="{% url 'profile_update' %}" class="btn">Edit Profile</a>
+{% endblock body %}

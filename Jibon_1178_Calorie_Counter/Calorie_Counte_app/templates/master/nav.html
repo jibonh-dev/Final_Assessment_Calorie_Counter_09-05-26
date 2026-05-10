@@ -1,0 +1,25 @@
+<style>
+  nav {
+    background: #444;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+  }
+  nav .brand { color: #eee; font-size: 15px; font-weight: bold; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 2px; }
+  nav ul a { color: #ccc; font-size: 13px; padding: 6px 11px; border-radius: 4px; text-decoration: none; }
+  nav ul a:hover { background: #555; color: #fff; }
+  nav ul .logout a { color: #bbb; }
+</style>
+
+<nav>
+  <a class="brand" href="{% url 'Home' %}">CalorieTracker</a>
+  <ul>
+    <li><a href="{% url 'Home' %}">Profile</a></li>
+    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+    <li><a href="{% url 'daily_calories' %}">Calories</a></li>
+    <li class="logout"><a href="{% url 'logout_page' %}">Logout</a></li>
+  </ul>
+</nav>

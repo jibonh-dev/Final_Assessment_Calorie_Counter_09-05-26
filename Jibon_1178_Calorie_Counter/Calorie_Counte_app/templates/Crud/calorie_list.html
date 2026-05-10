@@ -1,0 +1,36 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+  <h2>Calorie List</h2>
+  <a href="{% url 'add_calorie' %}" class="btn">+ Add</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Food Item</th>
+      <th>Calories</th>
+      <th>Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ item.item_name }}</td>
+      <td>{{ item.calorie }} kcal</td>
+      <td>{{ item.date }}</td>
+      <td>
+        <a href="{% url 'update_calorie' item.id %}">Edit</a> &nbsp;
+        <a href="{% url 'delete_calorie' item.id %}" style="color:#888;">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" style="text-align:center; color:#999; padding:20px;">No entries yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock body %}

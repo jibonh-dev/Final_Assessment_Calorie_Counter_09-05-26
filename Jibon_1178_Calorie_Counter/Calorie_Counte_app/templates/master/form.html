@@ -1,0 +1,14 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+<h2>Update Details</h2>
+
+<form method="POST" style="margin-top:14px;">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div style="display:flex; gap:8px; margin-top:8px;">
+    <button type="submit" class="btn">Save</button>
+    <a href="javascript:history.back()" class="btn-outline">Cancel</a>
+  </div>
+</form>
+{% endblock body %}

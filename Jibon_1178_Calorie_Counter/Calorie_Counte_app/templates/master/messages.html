@@ -1,0 +1,9 @@
+{% if messages %}
+<style>
+  .msg { max-width: 700px; margin: 12px auto; padding: 0 16px; }
+  .msg div { padding: 10px 14px; background: #e0e0e0; border-left: 3px solid #777; border-radius: 4px; font-size: 13px; color: #333; margin-bottom: 6px; }
+</style>
+<div class="msg">
+  {% for i in messages %}<div>{{ i }}</div>{% endfor %}
+</div>
+{% endif %}

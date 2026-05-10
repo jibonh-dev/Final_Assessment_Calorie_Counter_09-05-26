@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalorieTracker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: sans-serif; background: #e8e8e8; color: #333; font-size: 15px; }
+
+    .wrap { max-width: 700px; margin: 30px auto; padding: 0 16px; }
+    .box  { background: #f2f2f2; border: 1px solid #ccc; border-radius: 6px; padding: 24px; }
+
+    h2 { font-size: 18px; margin-bottom: 16px; color: #222; }
+
+    a { color: #444; }
+    a:hover { color: #111; text-decoration: underline; }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #555;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #333; color: #fff; text-decoration: none; }
+    .btn-red { background: #888; }
+    .btn-red:hover { background: #555; }
+    .btn-outline {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid #888;
+      color: #444;
+      border-radius: 5px;
+      font-size: 14px;
+      text-decoration: none;
+      background: #f2f2f2;
+    }
+    .btn-outline:hover { background: #ddd; color: #222; text-decoration: none; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th { background: #666; color: #fff; padding: 10px 12px; text-align: left; font-size: 13px; }
+    td { padding: 10px 12px; border-bottom: 1px solid #ddd; font-size: 14px; color: #333; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #e8e8e8; }
+
+    form p { margin-bottom: 12px; }
+    form label { display: block; font-size: 13px; color: #555; margin-bottom: 4px; }
+    form input, form select, form textarea {
+      width: 100%; padding: 9px 11px;
+      border: 1px solid #bbb; border-radius: 5px;
+      font-size: 14px; font-family: sans-serif; outline: none;
+      background: #fafafa; color: #333;
+    }
+    form input:focus, form select:focus { border-color: #777; }
+  </style>
+</head>
+<body>
+
+{% include "master/nav.html" %}
+{% include "master/messages.html" %}
+
+<div class="wrap">
+  <div class="box">
+    {% block body %}{% endblock body %}
+  </div>
+</div>
+
+</body>
+</html>
